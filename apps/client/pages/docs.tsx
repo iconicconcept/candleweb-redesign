@@ -2,6 +2,7 @@ import Head from "next/head";
 import { ReactNode, useEffect, useState } from "react";
 import PublicHeader from "../components/public/PublicHeader";
 import PublicFooter from "../components/public/PublicFooter";
+import DocsVideoGuide from "../components/public/DocsVideoGuide";
 import { writeClipboard } from "../lib/hooks/useClipboard";
 /* eslint-disable react/no-unescaped-entities, @next/next/no-img-element */
 
@@ -386,6 +387,7 @@ export default function DocsPage() {
               How to use it
             </a>
           </div>
+          <DocsVideoGuide />
         </header>
 
         <div className="landing-wrap docs-layout">
