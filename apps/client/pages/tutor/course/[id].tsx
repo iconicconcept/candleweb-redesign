@@ -445,7 +445,7 @@ const CourseDetailPage = () => {
                       style={{ objectFit: "cover" }}
                     />
                   ) : (
-                    <span className="ph">Course cover · from API</span>
+                    <span className="ph">Course cover</span>
                   )}
                 </div>
               </header>

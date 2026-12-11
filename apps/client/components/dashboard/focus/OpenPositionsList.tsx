@@ -67,6 +67,18 @@ const Track = ({ p }: { p: PositionV2 }) => {
           {gauge.farLabel}
         </text>
       </svg>
+      {/* Phone only (see `.fx-trackl` in dashboard-focus.css): the full-width
+          track stretches the non-uniform SVG, so the labels and the marker
+          are drawn in HTML there to keep their real proportions. */}
+      <span className="fx-trackl" aria-hidden="true">
+        <span>stop</span>
+        <span>{gauge.farLabel}</span>
+      </span>
+      <span
+        className={`fx-trackmk ${gauge.near ? "risk" : ""}`}
+        style={{ left: `${x}%`, background: colour }}
+        aria-hidden="true"
+      />
       {/* The one piece of good news a position can carry: if this stop fires,
           it closes at or above what it cost. */}
       {gauge.lockedIn && <span className="fx-lockedin">stop in profit</span>}

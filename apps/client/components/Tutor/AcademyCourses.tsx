@@ -321,7 +321,7 @@ const AcademyCourses = () => {
                   <span className={`ac-c-flag ${isOpen ? "open" : "soon"}`}>
                     {isOpen ? "Enrolling now" : "Coming soon"}
                   </span>
-                  <span className="ph">Course cover · from API</span>
+                  {/* <span className="ph">Course cover · from API</span> */}
                 </div>
 
                 <div className="ac-c-body">
@@ -358,7 +358,7 @@ const AcademyCourses = () => {
                     {course.lessons ? (
                       <span>{course.lessons} hours</span>
                     ) : null}
-                    <span>{course.current_enrollment_count ?? 0} enrolled</span>
+                    {/* <span>{course.current_enrollment_count ?? 0} enrolled</span> */}
                     {course.certification && (
                       <span>{course.certification}</span>
                     )}

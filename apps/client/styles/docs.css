@@ -671,9 +671,9 @@
 .cwm-card {
   display: grid;
   grid-template-columns: clamp(220px, 34%, 440px) minmax(0, 1fr);
-  gap: clamp(16px, 3cqw, 26px);
+  gap: clamp(20px, 3.6cqw, 36px);
   align-items: center;
-  padding: 12px 20px 12px 12px;
+  padding: 16px 26px 16px 16px;
   border-radius: 18px;
   background: var(--cwm-card);
   box-shadow: 0 0 0 1px var(--cwm-line), var(--cwm-shadow);
@@ -842,7 +842,7 @@
   box-shadow: 0 0 0 3px var(--cwm-accent-soft);
 }
 .cwm-title {
-  margin: 7px 0 0;
+  margin: 10px 0 0;
   color: var(--cwm-ink);
   font-size: clamp(17px, 2.4cqw, 20px);
   font-weight: 600;
@@ -904,12 +904,18 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(var(--cwm-rows, 4), auto);
   grid-auto-flow: column;
-  column-gap: 22px;
-  margin: 12px 0 0;
+  column-gap: 40px;
+  margin: 22px 0 0;
   padding: 0;
   list-style: none;
 }
+/* Resting card only: a little more air per chapter row. */
+.cwm:not(.is-open) .cwm-go {
+  padding: 8px 0;
+}
 .cwm.is-open .cwm-list {
+  margin-top: 12px;
+  column-gap: 22px;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
