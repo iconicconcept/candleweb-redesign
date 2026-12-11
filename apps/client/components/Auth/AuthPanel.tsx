@@ -146,10 +146,23 @@ export default function AuthPanel({ initialMode }: { initialMode: Mode }) {
          take the user to the code screen instead of showing the error. */
       onError: (body) => {
         const code = String(body?.code ?? "");
-        if (!/UNVERIFIED|NOT_VERIFIED|VERIFY/i.test(code)) return false;
-        accountService.resendOtp(email).catch(() => undefined);
-        goVerify(email);
-        return true;
+        if (/UNVERIFIED|NOT_VERIFIED|VERIFY/i.test(code)) {
+          accountService.resendOtp(email).catch(() => undefined);
+          goVerify(email);
+          return true;
+        }
+        /* The endpoint is shared with wallet login, so a wrong email/password
+           comes back as "Invalid wallet credentials" — confusing for someone
+           who never used a wallet. Accounts made with Google have no password,
+           which is the usual reason a correct-looking login fails. */
+        if (/invalid.*credentials/i.test(String(body?.message ?? ""))) {
+          error(
+            "Wrong email or password. If you signed up with Google, use Continue with Google.",
+            "login",
+          );
+          return true;
+        }
+        return false;
       },
     });
 
