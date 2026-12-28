@@ -13,6 +13,14 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
+        {/* The site fonts. The @import lines in the CSS files end up mid-file in
+            the production bundle, where browsers ignore them. */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </Head>
       <body>
