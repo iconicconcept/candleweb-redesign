@@ -391,7 +391,7 @@
   grid-template-columns: 1.6fr repeat(4, 1fr);
   gap: clamp(24px, 3vw, 44px);
   padding-top: 64px;
-  padding-bottom: 48px;
+  padding-bottom: 14px;
   color: var(--pub-dim);
   font: 13.5px "Outfit", sans-serif;
 }
@@ -830,4 +830,19 @@
 }
 :root[data-site-theme="light"] .brand-logo-light {
   display: inline-block !important;
+}
+
+/* the wordmark under the footer */
+.pub-wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: rgba(255, 255, 255, 0.05);
+  font-family: "Outfit", sans-serif;
+  font-size: 222px;
+  pointer-events: none;
+  user-select: none;
+}
+:root[data-site-theme="light"] .pub-wordmark {
+  fill: rgba(14, 21, 18, 0.06);
 }

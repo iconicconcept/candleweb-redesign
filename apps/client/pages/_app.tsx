@@ -13,6 +13,8 @@ import "../styles/legal.css";
 import "../styles/auth.css";
 import "../styles/docs.css";
 import "../styles/dashboard-focus.css";
+import "../styles/product-hero.css";
+import "../styles/home-sections.css";
 import "../styles/trade-setup.css";
 import "../styles/blog.css";
 import "../styles/blog-detail.css";

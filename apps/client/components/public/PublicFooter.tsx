@@ -43,24 +43,34 @@ const DEFAULT_DISCLAIMER =
 
 export default function PublicFooter({ disclaimer = DEFAULT_DISCLAIMER }: Props) {
   return (
-    <footer className="pub-footer pub-wrap">
-      <div className="pub-footer-brand">
-        <Link href="/" className="pub-brand">
-          <BrandLogo className="pub-logo" height={18} />
-        </Link>
-        <p>{DESCRIPTION}</p>
-      </div>
-      {COLUMNS.map((column) => (
-        <div key={column.heading}>
-          <h4>{column.heading}</h4>
-          {column.items.map((item) => (
-            <Link key={item} href={HREFS[item] || "#"}>
-              {item}
-            </Link>
-          ))}
+    <>
+      <footer className="pub-footer pub-wrap">
+        <div className="pub-footer-brand">
+          <Link href="/" className="pub-brand">
+            <BrandLogo className="pub-logo" height={18} />
+          </Link>
+          <p>{DESCRIPTION}</p>
         </div>
-      ))}
-      <p className="pub-disclaimer">{disclaimer}</p>
-    </footer>
+        {COLUMNS.map((column) => (
+          <div key={column.heading}>
+            <h4>{column.heading}</h4>
+            {column.items.map((item) => (
+              <Link key={item} href={HREFS[item] || "#"}>
+                {item}
+              </Link>
+            ))}
+          </div>
+        ))}
+        <p className="pub-disclaimer">{disclaimer}</p>
+      </footer>
+      {/* Oversized wordmark that closes every public page. SVG, so it always
+          spans the full width; decorative, the logo above names the brand. */}
+      <svg className="pub-wordmark" viewBox="0 0 1000 196" aria-hidden="true">
+        <text x="8" y="176" textLength="984" lengthAdjust="spacingAndGlyphs">
+          <tspan fontWeight="700">candle</tspan>
+          <tspan fontWeight="400">web</tspan>
+        </text>
+      </svg>
+    </>
   );
 }

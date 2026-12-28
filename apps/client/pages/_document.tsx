@@ -4,10 +4,10 @@ import { Html, Head, Main, NextScript } from 'next/document'
    the landing pages nor the dashboard flash the wrong theme.
 
    Both attributes are set from the same value: the public stylesheets key off
-   `data-site-theme`, the dashboard's off `data-theme`. Light is the default.
-   `cw-site-theme` is read once as a fallback so anyone who had already chosen a
-   theme on the public pages keeps it when this build first loads. */
-const themeScript = `try{var k=localStorage.getItem('cw-theme');if(k!=='light'&&k!=='dark'){var o=localStorage.getItem('cw-site-theme');k=(o==='dark')?'dark':'light';localStorage.setItem('cw-theme',k);}var d=document.documentElement;d.dataset.theme=k;d.dataset.siteTheme=k;}catch(e){var d2=document.documentElement;d2.dataset.theme='light';d2.dataset.siteTheme='light';}`
+   `data-site-theme`, the dashboard's off `data-theme`. Dark is the default.
+   Earlier builds stored "light" for every visitor on arrival, so a stored
+   "light" only counts alongside `cw-theme-picked`, which the toggle sets. */
+const themeScript = `var k='dark';try{if(localStorage.getItem('cw-theme')==='light'&&localStorage.getItem('cw-theme-picked')==='1')k='light';}catch(e){}var d=document.documentElement;d.dataset.theme=k;d.dataset.siteTheme=k;`
 
 export default function Document() {
   return (

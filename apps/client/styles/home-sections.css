@@ -1,0 +1,520 @@
+/* TEST home page sections 2-6 (components/public/home). All `hs-` classes. */
+
+/* One spacing scale for the page: 160-200px of air between messages. */
+.hs-section {
+  padding-top: clamp(88px, 12vw, 180px);
+  padding-bottom: clamp(88px, 12vw, 180px);
+}
+.hs-section + .hs-section {
+  padding-top: 0;
+}
+.hs-head {
+  max-width: 760px;
+  margin: 0 auto clamp(38px, 5vw, 68px);
+  text-align: center;
+}
+.landing-stage .hs-head h2 {
+  max-width: none;
+  font-size: clamp(32px, 4.6vw, 58px);
+  text-wrap: balance;
+}
+.hs-head p {
+  margin: 16px 0 0;
+  color: var(--landing-muted);
+  font-size: clamp(16px, 1.4vw, 19px);
+}
+
+/* 2. numbers */
+.hs-numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-top: clamp(64px, 8vw, 110px);
+  text-align: center;
+}
+.hs-numbers > div + div {
+  border-left: 1px solid var(--landing-line);
+}
+.hs-numbers b {
+  display: block;
+  font-size: clamp(34px, 4.4vw, 56px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.hs-numbers span {
+  color: var(--landing-dim);
+  font-size: 14.5px;
+}
+
+/* 3. see it in action */
+.hs-player {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 22px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.hs-captions {
+  display: grid;
+  gap: 8px;
+}
+.hs-captions button {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 20px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: none;
+  color: var(--landing-dim);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.hs-captions button:hover {
+  color: var(--landing-muted);
+}
+.hs-captions button[aria-pressed="true"] {
+  border-color: var(--landing-line);
+  background: var(--landing-s2);
+  color: var(--landing-muted);
+}
+.hs-captions b {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+}
+.hs-captions [aria-pressed="true"] b {
+  color: var(--landing-text);
+}
+.hs-captions span {
+  font-size: 14px;
+}
+.hs-captions i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--landing-teal);
+  transform-origin: left;
+  animation: hsProgress 5s linear both;
+}
+@keyframes hsProgress {
+  from { transform: scaleX(0); }
+}
+.hs-stage {
+  display: flex;
+  flex-direction: column;
+  height: 440px;
+  overflow: hidden;
+  border: 1px solid var(--landing-line);
+  border-radius: 24px;
+  background: linear-gradient(160deg, var(--landing-s2), var(--landing-s1));
+}
+.hs-stage-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--landing-line);
+  color: var(--landing-dim);
+  font-size: 13px;
+}
+.hs-stage-bar button {
+  padding: 5px 13px;
+  border: 1px solid var(--landing-line);
+  border-radius: 99px;
+  background: none;
+  color: var(--landing-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.hs-scene {
+  flex: 1;
+  min-height: 0;
+  padding: 28px;
+  animation: hsIn 0.5s ease both;
+}
+@keyframes hsIn {
+  from { opacity: 0; transform: translateY(14px); }
+}
+.hs-connect {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+  height: 100%;
+}
+.hs-exchanges {
+  display: grid;
+  gap: 10px;
+}
+.hs-exchanges > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 16px 9px 10px;
+  border: 1px solid var(--landing-line);
+  border-radius: 14px;
+  color: var(--landing-dim);
+  font-size: 13.5px;
+}
+.hs-exchanges > .on {
+  border-color: var(--landing-teal);
+  color: var(--landing-teal);
+}
+.hs-exchanges img {
+  width: 92px;
+  height: 38px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: #fff;
+  object-fit: contain;
+}
+.hs-perms {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hs-perms li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 2px;
+  border-bottom: 1px solid var(--landing-line);
+  font-size: 15px;
+}
+.hs-perms b {
+  color: var(--landing-teal);
+  font-weight: 500;
+}
+.hs-perms .no b {
+  color: var(--landing-rose);
+}
+.hs-chart {
+  position: relative;
+  height: 100%;
+}
+.hs-chart svg {
+  width: 100%;
+  height: 100%;
+}
+.hs-candle {
+  animation: hsIn 0.4s ease both;
+}
+.hs-candle path {
+  stroke: currentColor;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.hs-candle rect {
+  fill: currentColor;
+}
+.hs-candle.up { color: var(--landing-teal); }
+.hs-candle.dn { color: var(--landing-rose); }
+.hs-pop {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  padding: 14px 20px;
+  border: 1px solid var(--landing-teal);
+  border-radius: 16px;
+  background: var(--landing-s1);
+  line-height: 1.45;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  animation: hsIn 0.5s ease both;
+}
+.hs-pop small,
+.hs-review small {
+  display: block;
+  color: var(--landing-dim);
+  font-size: 12.5px;
+}
+.hs-pop b {
+  display: block;
+  font-size: 19px;
+}
+.hs-pop span {
+  color: var(--landing-muted);
+  font-size: 14px;
+}
+.hs-price,
+.hs-stop {
+  fill: none;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.hs-price {
+  stroke: var(--landing-teal);
+}
+.hs-stop {
+  stroke: var(--landing-amber);
+  stroke-dasharray: 7 6;
+}
+/* Both lines are uncovered left to right together. */
+.hs-chart svg:has(.hs-price) {
+  animation: hsWipe 3.4s ease-out both;
+}
+@keyframes hsWipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+.hs-tag {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 600;
+}
+.hs-tag.price {
+  top: 18%;
+  left: 46%;
+  color: var(--landing-teal);
+}
+.hs-tag.stop {
+  right: 2%;
+  bottom: 24%;
+  color: var(--landing-muted);
+}
+.hs-review {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+  height: 100%;
+}
+.hs-review > div {
+  padding: 12px 18px;
+  border: 1px solid var(--landing-line);
+  border-radius: 14px;
+  line-height: 1.45;
+  animation: hsIn 0.5s ease both;
+}
+.hs-review b {
+  font-size: 16px;
+  font-weight: 500;
+}
+.hs-review .tip {
+  border-color: var(--landing-amber);
+}
+
+/* 4. how it works */
+.hs-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.hs-visual {
+  display: grid;
+  place-items: center;
+  height: 200px;
+  margin-bottom: 24px;
+  border: 1px solid var(--landing-line);
+  border-radius: 24px;
+  background: linear-gradient(160deg, var(--landing-s2), var(--landing-s1));
+}
+.hs-steps small {
+  color: var(--landing-teal);
+  font-size: 14px;
+}
+.landing-stage .hs-steps h3 {
+  margin: 4px 0 8px;
+  font-size: 22px;
+}
+.hs-steps p {
+  margin: 0;
+  color: var(--landing-muted);
+}
+.hs-bars {
+  display: flex;
+  gap: 11px;
+  align-items: flex-end;
+  height: 110px;
+}
+.hs-bars i {
+  width: 16px;
+  border-radius: 5px;
+  background: var(--landing-teal);
+}
+.hs-bars i:nth-child(3n) {
+  background: var(--landing-rose);
+}
+.hs-choice {
+  display: flex;
+  gap: 9px;
+}
+.hs-choice span {
+  padding: 11px 20px;
+  border: 1px solid var(--landing-line);
+  border-radius: 99px;
+  color: var(--landing-dim);
+}
+.hs-choice .on {
+  border-color: var(--landing-teal);
+  background: var(--landing-teal);
+  color: #04140f;
+  font-weight: 600;
+}
+.hs-done {
+  display: grid;
+  gap: 9px;
+}
+.hs-done span::before {
+  content: "✓";
+  margin-right: 10px;
+  color: var(--landing-teal);
+  font-weight: 700;
+}
+.hs-more {
+  margin: 44px 0 0;
+  color: var(--landing-dim);
+  text-align: center;
+}
+.landing-stage .hs-more a {
+  color: var(--landing-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 5. the chapter card: raised from the page, not inverted against it. */
+.hs-card {
+  position: relative;
+  z-index: 2;
+  margin: 0 clamp(8px, 1.2vw, 18px);
+  padding: clamp(72px, 10vw, 150px) var(--pub-gutter);
+  border: 1px solid var(--landing-line);
+  border-radius: clamp(28px, 3.4vw, 48px);
+  background:
+    radial-gradient(70% 90% at 50% 0%, rgba(49, 224, 176, 0.13), transparent 70%),
+    #15171b;
+}
+:root[data-site-theme="light"] .hs-card {
+  background:
+    radial-gradient(70% 90% at 50% 0%, rgba(16, 163, 127, 0.1), transparent 70%),
+    #fff;
+}
+.hs-points {
+  display: grid;
+  gap: clamp(28px, 3vw, 44px);
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.hs-points.four { grid-template-columns: repeat(4, 1fr); }
+.hs-points.three { grid-template-columns: repeat(3, 1fr); }
+.hs-points svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--landing-teal);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.landing-stage .hs-points h3 {
+  margin: 16px 0 8px;
+  font-size: 20px;
+}
+.hs-points p {
+  margin: 0;
+  color: var(--landing-muted);
+}
+
+/* 6. your money */
+/* The scrolling row itself is .landing-venues in landing.css. */
+.landing-stage .hs-venues {
+  margin-top: clamp(48px, 6vw, 84px);
+}
+/* Twice the logos of the old row, so twice the time for the same speed. */
+.hs-venues .landing-venues-row {
+  animation-duration: 64s;
+}
+
+@media (max-width: 960px) {
+  .hs-player {
+    grid-template-columns: 1fr;
+  }
+  .hs-stage {
+    order: -1;
+  }
+  .hs-captions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hs-points.four {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hs-choice {
+    gap: 5px;
+  }
+  .hs-choice span {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .hs-numbers {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 0;
+  }
+  .hs-numbers > div:nth-child(3) {
+    border-left: 0;
+  }
+  .hs-steps,
+  .hs-points.three,
+  .hs-points.four {
+    grid-template-columns: 1fr;
+  }
+  .hs-steps {
+    gap: 48px;
+  }
+  /* One caption at a time, under the picture it describes. */
+  .hs-captions {
+    grid-template-columns: 1fr;
+  }
+  .hs-captions button {
+    padding: 12px 16px;
+  }
+  .hs-captions button[aria-pressed="false"] span {
+    display: none;
+  }
+  .hs-captions b {
+    font-size: 16.5px;
+  }
+  .hs-stage {
+    height: 410px;
+  }
+  .hs-scene {
+    padding: 18px;
+  }
+  .hs-connect {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .hs-exchanges {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hs-exchanges > div {
+    flex-direction: column;
+    gap: 6px;
+    padding: 9px;
+  }
+  .hs-perms li {
+    padding: 10px 2px;
+  }
+  .hs-review > div {
+    padding: 9px 14px;
+  }
+  .hs-review b {
+    font-size: 14.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-scene,
+  .hs-scene * {
+    animation: none !important;
+  }
+}

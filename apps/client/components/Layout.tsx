@@ -70,7 +70,7 @@ const Layout = ({ children, bareChrome = false }: Props) => {
         <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#27ecb0" />
         <meta name="msapplication-TileColor" content="#27ecb0" />
         <meta name="application-name" content="Candleweb" />
-        <meta name="theme-color" content="#ffffff"></meta>
+        <meta name="theme-color" content="#0f0f13"></meta>
       </Head>
       <GoogleAnalytics gaId="G-Z3EMQKEN56" />
       <div

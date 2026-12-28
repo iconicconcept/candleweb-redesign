@@ -1,0 +1,489 @@
+/* TEST home hero (components/public/ProductHero.tsx). Everything is under
+   `.ph`, so removing the component removes every effect of this file. Loaded
+   after dashboard-focus.css because the preview trims a few `fx-*` rules. */
+.ph {
+  position: relative;
+  text-align: center;
+}
+.ph-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(38px, 5vw, 68px);
+}
+.landing-stage .ph h1 {
+  max-width: 14ch;
+  font-size: clamp(40px, 6vw, 80px);
+  text-wrap: balance;
+}
+.landing-stage .ph h1 span {
+  white-space: nowrap;
+}
+.ph .landing-sub {
+  max-width: 54ch;
+  margin: 20px auto 26px;
+}
+.landing-btn.ph-cta {
+  padding: 14px 30px;
+  font-size: 16px;
+}
+
+/* the one announcement */
+.landing-stage .ph-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin-bottom: 24px;
+  padding: 6px 15px 6px 6px;
+  border: 1px solid rgba(255, 185, 61, 0.5);
+  border-radius: 99px;
+  background: rgba(255, 185, 61, 0.09);
+  color: var(--landing-text);
+  font-size: 13.5px;
+  line-height: 1.35;
+  box-shadow: 0 0 30px rgba(255, 185, 61, 0.15);
+}
+.ph-pill b {
+  flex: none;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: var(--landing-amber);
+  color: #241802;
+  font-weight: 600;
+}
+.ph-pill i {
+  font-style: normal;
+}
+
+/* the product */
+.ph-stage {
+  max-width: 1240px;
+  margin: clamp(34px, 4.5vw, 56px) auto 0;
+}
+.ph-stage::before {
+  content: "";
+  position: absolute;
+  inset: -8% 8% 20%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(49, 224, 176, 0.26), transparent);
+  filter: blur(30px);
+}
+.ph-frame {
+  /* Keeps the tab bar's z-index inside, below the labels. */
+  isolation: isolate;
+  height: clamp(640px, 52vw, 690px);
+  overflow: hidden;
+  border: 1px solid var(--landing-line);
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  text-align: left;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+.fx-root.ph-dash {
+  min-height: 0;
+  padding: 0;
+}
+.fx-root.ph-dash::before {
+  position: absolute;
+}
+.ph-dash .fx-app {
+  min-height: 0;
+}
+.ph-dash .fx-rail-in {
+  position: relative;
+  top: 0;
+  height: 800px;
+}
+.ph-dash .fx-main {
+  padding: 0 clamp(12px, 2vw, 26px) 24px;
+}
+.ph-dash .fx-hero {
+  margin-top: clamp(12px, 1.6vw, 20px);
+}
+.ph-dash .fx-eq {
+  font-size: clamp(38px, 4.6vw, 58px);
+}
+.ph-positions {
+  margin-top: 22px;
+}
+.ph-positions-title {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.ph-positions-title span {
+  color: var(--fx-t3);
+  font-size: 13px;
+  font-weight: 400;
+}
+.ph-bots {
+  margin-top: 20px;
+}
+.ph-position {
+  display: grid;
+  grid-template-columns: 116px 48px 1fr 1.4fr 70px;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 4px;
+  border-top: 1px solid var(--fx-line);
+  font-size: 14px;
+}
+.ph-position .ph-side {
+  color: var(--fx-teal2);
+  font: 11px var(--fx-mono);
+}
+.ph-position .ph-bot {
+  color: var(--fx-t3);
+  font-size: 13px;
+}
+.ph-position strong {
+  font: 500 13.5px var(--fx-mono);
+  text-align: right;
+}
+.ph-position strong.up3 {
+  color: var(--fx-teal2);
+}
+.ph-position strong.dn3 {
+  color: var(--fx-rose2);
+}
+.ph-track {
+  height: 3px;
+  border-radius: 9px;
+  background: var(--w10);
+}
+.ph-track i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--fx-teal);
+}
+.ph-track i.dn3 {
+  background: var(--fx-rose);
+}
+
+/* live proof: small labels popping up all over the hero. 14 share one cycle,
+   a new one every 0.75s. Each climbs without stopping, fading in at the bottom
+   of its path and out at the top. */
+.ph-top {
+  position: relative;
+}
+.ph-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  max-width: 1500px;
+  margin: 0 auto;
+  pointer-events: none;
+}
+.ph-label {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 5px;
+  border: 1px solid var(--landing-line);
+  border-radius: 99px;
+  background: var(--landing-s2);
+  color: var(--landing-teal);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  animation: phLabel 10.5s linear calc(var(--i) * 0.75s + 0.4s) infinite backwards;
+}
+.ph-coin {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+.ph-position .ph-coin {
+  width: 20px;
+  height: 20px;
+}
+.ph-position > b {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ph-label small {
+  color: var(--landing-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+.ph-status,
+.ph-dash .fx-top {
+  display: none;
+}
+.ph-label i {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 99px;
+  background: rgba(49, 224, 176, 0.14);
+  color: var(--landing-text);
+  font: 600 10px "IBM Plex Mono", monospace;
+}
+@keyframes phLabel {
+  0% { opacity: 0; transform: translateY(26px) scale(0.88); }
+  4% { opacity: 1; transform: translateY(11px); }
+  14% { opacity: 1; transform: translateY(-26px); }
+  24%, 100% { opacity: 0; transform: translateY(-63px); }
+}
+.ph-note {
+  margin: 0;
+  padding: 14px 20px 0;
+  color: var(--landing-dim);
+  font-size: 12.5px;
+}
+.landing-stage .ph-note a {
+  text-decoration: underline;
+}
+/* No prices, no strip: the note's edge is what cuts the dashboard off. */
+.ph-stage + .ph-note {
+  border-top: 1px solid var(--landing-line);
+}
+
+/* live market strip */
+.ph-ticker {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 4;
+  min-height: 58px;
+  background: var(--landing-s1);
+  border-top: 1px solid var(--landing-line);
+  border-bottom: 1px solid var(--landing-line);
+}
+.ph-ticker-view {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.ph-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: phTicker 36s linear infinite;
+}
+.ph-ticker-view:hover .ph-ticker-track {
+  animation-play-state: paused;
+}
+.ph-ticker ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ph-ticker li {
+  display: flex;
+  gap: 8px;
+  margin-right: 34px;
+  color: var(--landing-muted);
+  font: 12.5px "IBM Plex Mono", monospace;
+}
+.ph-ticker li b {
+  color: var(--landing-text);
+}
+.ph-ticker em {
+  font-style: normal;
+}
+.ph-ticker em.up { color: var(--landing-teal); }
+.ph-ticker em.dn { color: var(--landing-rose); }
+@keyframes phTicker {
+  to { transform: translateX(-50%); }
+}
+
+/* Below the dashboard's own 1080px breakpoint it becomes its phone layout, in
+   a phone: top bar, balance, positions and the bottom tab bar. */
+@media (max-width: 1079px) {
+  .ph-frame {
+    position: relative;
+    width: min(350px, 100%);
+    height: 700px;
+    margin: 0 auto;
+    border: 7px solid #23262d;
+    border-bottom: 0;
+    border-radius: 46px 46px 0 0;
+  }
+  .ph-frame > div,
+  .fx-root.ph-dash {
+    height: 100%;
+  }
+  .ph-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 12px 0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .ph-status svg {
+    width: 48px;
+    fill: currentColor;
+  }
+  .ph-dash .fx-top {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    padding: 14px 4px 0;
+  }
+  .ph-dash .fx-title {
+    margin-top: 2px;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  .ph-me {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(150deg, var(--fx-teal2), var(--fx-deep));
+    color: #04140f;
+    font: 600 12px var(--fx-mono);
+  }
+  .ph-dash .fx-hero {
+    margin-top: 14px;
+    border-radius: 20px;
+  }
+  .ph-dash .fx-hero-in {
+    padding: 16px;
+  }
+  .ph-dash .fx-hero .fx-chips {
+    position: relative;
+    inset: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    max-width: none;
+    margin: 0;
+    padding: 14px 14px 0;
+  }
+  .ph-dash .fx-chip {
+    padding: 5px 9px;
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+  .ph-dash .fx-eqlab {
+    margin-bottom: 8px;
+    font-size: 9px;
+  }
+  .ph-dash .fx-eq {
+    font-size: 38px;
+  }
+  .ph-dash .fx-delta {
+    margin-top: 11px;
+    padding: 5px 11px;
+    font-size: 11.5px;
+  }
+  .ph-dash .fx-substat {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 12px;
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+  .ph-dash .fx-ss {
+    padding: 0;
+  }
+  .ph-dash .fx-ss span {
+    margin-bottom: 2px;
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+  }
+  .ph-dash .fx-ss b {
+    font-size: 16px;
+  }
+  .ph-dash .fx-ss i {
+    display: block;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .ph-bots {
+    display: none;
+  }
+  .ph-positions {
+    margin-top: 16px;
+    padding: 0 4px;
+  }
+  .ph-positions-title {
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+  .ph-positions-title span,
+  .ph-position .ph-bot,
+  .ph-position .ph-track {
+    display: none;
+  }
+  .ph-position {
+    grid-template-columns: 1fr auto 62px;
+    padding: 9px 0;
+  }
+  .ph-dash .fx-tabs {
+    position: absolute;
+    right: 8px;
+    bottom: 12px;
+    left: 8px;
+    background: var(--float2);
+  }
+  .ph-dash .fx-tabs a {
+    padding: 7px 0;
+    font-size: 9px;
+    line-height: 1.3;
+  }
+
+  /* No margins beside the headline: six labels, mostly down the phone's sides. */
+  .ph-label.wide-only {
+    display: none;
+  }
+  .ph-label {
+    font-size: 12.5px;
+    animation: phLabelSmall 4.8s linear calc(var(--si) * 0.8s + 0.4s) infinite backwards;
+  }
+  /* !important beats the inline positions, which are for the wide layout. */
+  .ph-top .ph-label {
+    top: -8px !important;
+  }
+  .ph-stage .ph-label:nth-child(odd) {
+    right: max(4px, calc(50% - 262px)) !important;
+  }
+  .ph-stage .ph-label:nth-child(even) {
+    left: max(4px, calc(50% - 262px)) !important;
+  }
+  .ph-stage .ph-label:nth-child(1) { top: 25% !important; }
+  .ph-stage .ph-label:nth-child(2) { top: 6% !important; }
+  .ph-stage .ph-label:nth-child(3) { top: 67% !important; }
+  .ph-stage .ph-label:nth-child(4) { top: 88% !important; }
+}
+@keyframes phLabelSmall {
+  0% { opacity: 0; transform: translateY(18px) scale(0.88); }
+  8% { opacity: 1; transform: translateY(10px); }
+  28% { opacity: 1; transform: translateY(-10px); }
+  50%, 100% { opacity: 0; transform: translateY(-32px); }
+}
+@media (max-width: 760px) {
+  .landing-stage .ph-pill {
+    font-size: 12.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-label {
+    animation: none;
+  }
+  .ph-label:nth-child(-n + 2) {
+    opacity: 1;
+  }
+  .ph-ticker-track {
+    animation: none;
+  }
+  .ph-ticker-view {
+    overflow-x: auto;
+  }
+}

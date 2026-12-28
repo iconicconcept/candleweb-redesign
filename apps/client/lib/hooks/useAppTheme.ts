@@ -2,9 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 
 export type AppTheme = "light" | "dark";
 
-/** The one key. The old `cw-site-theme` is read once by the `_document`
- *  script, to carry an existing preference into the first load of this build. */
 const STORAGE_KEY = "cw-theme";
+/** Set once the visitor uses the toggle. Earlier builds stored "light" for
+ *  everyone, so `_document` needs this to tell a choice from that old default. */
+const PICKED_KEY = "cw-theme-picked";
 
 /**
  * One light/dark preference for the whole product.
@@ -26,18 +27,18 @@ const apply = (next: AppTheme) => {
   el.dataset.siteTheme = next; // public-page rules
 };
 
-/** Light is the default; only an explicit "dark" flips it. */
+/** Dark is the default; only an explicit "light" flips it. */
 const readAttr = (): AppTheme =>
-  typeof document !== "undefined" && document.documentElement.dataset.theme === "dark"
-    ? "dark"
-    : "light";
+  typeof document !== "undefined" && document.documentElement.dataset.theme === "light"
+    ? "light"
+    : "dark";
 
 /* Two toggles can be mounted at once (a page's header and something else
    reading the value), so a change in one has to reach the others. */
 const listeners = new Set<(t: AppTheme) => void>();
 
 export default function useAppTheme() {
-  const [theme, setThemeState] = useState<AppTheme>("light");
+  const [theme, setThemeState] = useState<AppTheme>("dark");
 
   useEffect(() => {
     setThemeState(readAttr());
@@ -50,6 +51,7 @@ export default function useAppTheme() {
   const setTheme = useCallback((next: AppTheme) => {
     try {
       localStorage.setItem(STORAGE_KEY, next);
+      localStorage.setItem(PICKED_KEY, "1");
     } catch {
       /* private mode / storage disabled — the attributes still apply for this session */
     }
