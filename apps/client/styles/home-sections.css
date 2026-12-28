@@ -434,6 +434,45 @@
   animation-duration: 64s;
 }
 
+/* 7. closing banner */
+.hs-close {
+  position: relative;
+  z-index: 2;
+  margin: 0 clamp(8px, 1.2vw, 18px) clamp(56px, 7vw, 100px);
+  padding: clamp(80px, 10vw, 150px) var(--pub-gutter);
+  border: 1px solid var(--landing-line);
+  border-radius: clamp(28px, 3.4vw, 48px);
+  background:
+    radial-gradient(55% 110% at 12% 0%, rgba(49, 224, 176, 0.26), transparent 70%),
+    radial-gradient(55% 110% at 88% 100%, rgba(255, 185, 61, 0.2), transparent 70%),
+    var(--landing-s1);
+  text-align: center;
+}
+.landing-stage .hs-close h2 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(36px, 5.6vw, 76px);
+  text-wrap: balance;
+}
+.hs-close p {
+  max-width: 520px;
+  margin: 18px auto 36px;
+  color: var(--landing-muted);
+  font-size: clamp(16px, 1.4vw, 19px);
+}
+.landing-stage .hs-close .landing-btn {
+  min-height: 68px;
+  padding: 0 52px;
+  border-radius: 99px;
+  font-size: 20px;
+}
+.hs-close small {
+  display: block;
+  margin-top: 22px;
+  color: var(--landing-dim);
+  font-size: 14px;
+}
+
 @media (max-width: 960px) {
   .hs-player {
     grid-template-columns: 1fr;

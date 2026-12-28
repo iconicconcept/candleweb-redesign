@@ -1,24 +1,18 @@
 import Head from "next/head";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/router";
+import { useEffect } from "react";
 import PublicHeader from "../components/public/PublicHeader";
 import PublicFooter from "../components/public/PublicFooter";
-import { Written } from "../components/public/Written";
 import ProductHero from "../components/public/ProductHero";
 import NumbersStrip from "../components/public/home/NumbersStrip";
 import SeeItInAction from "../components/public/home/SeeItInAction";
 import {
+  ClosingBanner,
   HowItWorks,
   MoneyStaysYours,
   WhatWeHandle,
 } from "../components/public/home/HomeSections";
 
 export default function Home() {
-  const router = useRouter();
-  /* The address typed in the closing "Get started" box is carried to /register
-     and seeded into its email field, so nobody types it twice. */
-  const [accessEmail, setAccessEmail] = useState("");
-
   useEffect(() => {
     const reveal = new IntersectionObserver(
       (entries, observer) =>
@@ -58,74 +52,7 @@ export default function Home() {
         <HowItWorks />
         <WhatWeHandle />
         <MoneyStaysYours />
-
-        <div className="landing-wrap landing-section" id="access">
-          <section className="landing-cta">
-            <div className="landing-rise">
-              <p className="landing-eyebrow">Get started</p>
-              <h2>
-                <Written text="Point your bot at Candleweb." />
-              </h2>
-              <p className="landing-lede landing-rise rise-left">
-                Create an account, connect your exchange with API keys you
-                control, and paste the webhook URL into your workflow.
-              </p>
-              <ol className="landing-rise">
-                <li>
-                  <span>1</span>Create your Candleweb account
-                </li>
-                <li>
-                  <span>2</span>Add trade-only API keys from your exchange
-                </li>
-                <li>
-                  <span>3</span>Paste the webhook URL into your workflow
-                </li>
-              </ol>
-            </div>
-            <form
-              className="landing-form landing-rise"
-              onSubmit={(event) => {
-                event.preventDefault();
-                /* type="email" + required means the browser has already
-                   rejected an empty or malformed address by this point. */
-                const value = accessEmail.trim();
-                router.push(
-                  value
-                    ? `/register?email=${encodeURIComponent(value)}`
-                    : "/register",
-                );
-              }}
-            >
-              <label htmlFor="landing-email">Email</label>
-              <input
-                id="landing-email"
-                type="email"
-                autoComplete="email"
-                placeholder="you@example.com"
-                required
-                value={accessEmail}
-                onChange={(event) => setAccessEmail(event.target.value)}
-              />
-              <label htmlFor="landing-tool">
-                What did you build your bot with?
-              </label>
-              <select id="landing-tool" defaultValue="n8n">
-                <option>n8n</option>
-                <option>Make</option>
-                <option>Zapier</option>
-                <option>My own code</option>
-                <option>Haven&apos;t built one yet</option>
-              </select>
-              <button className="landing-btn landing-btn-amber" type="submit">
-                Get Started <span>↗</span>
-              </button>
-              <p>
-                Free to connect. You fund your own exchange account. Candleweb
-                never holds it.
-              </p>
-            </form>
-          </section>
-        </div>
+        <ClosingBanner />
 
         <PublicFooter />
       </main>

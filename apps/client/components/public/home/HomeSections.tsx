@@ -159,3 +159,24 @@ export function MoneyStaysYours() {
     </section>
   );
 }
+
+/* The end of the page asks for one thing only. */
+export function ClosingBanner() {
+  return (
+    <section className="hs-close" id="access">
+      <h2 className="landing-rise">Put your bot to work today</h2>
+      <p className="landing-rise">
+        Create your account, connect your exchange and point your bot at
+        Candleweb.
+      </p>
+      <div className="landing-rise">
+        <Link className="landing-btn landing-btn-amber" href="/register">
+          Get Started <span>↗</span>
+        </Link>
+      </div>
+      <small className="landing-rise">
+        Free to connect. Your funds stay in your own exchange account.
+      </small>
+    </section>
+  );
+}
